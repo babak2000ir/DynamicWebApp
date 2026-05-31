@@ -1,0 +1,75 @@
+@model ProjectDashboard.Models.LoadAssembliesViewModel
+@{
+    ViewData["Title"] = "Load Assemblies";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Load Assemblies</h1>
+</div>
+
+<p class="text-muted">
+    Probing all DLL files under one folder above this app and all nested subfolders.
+</p>
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    var statusLines = Model.StatusMessage
+        .Replace("\r\n", "\n")
+        .Replace('\r', '\n')
+        .Split('\n', StringSplitOptions.None);
+
+    <div class="alert alert-success" role="alert">
+        @foreach (var line in statusLines)
+        {
+            <div>@line</div>
+        }
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        @Model.ErrorMessage
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Name</th>
+                <th>DLL Path</th>
+                <th>Type</th>
+                <th style="width: 12rem;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (Model.Assemblies.Count == 0)
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">No loadable assemblies were found.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var assembly in Model.Assemblies)
+            {
+                <tr>
+                    <td>@assembly.Name</td>
+                    <td><code>@assembly.DllPath</code></td>
+                    <td>@assembly.Kind</td>
+            <div class="table-responsive">
+                    <td>
+                        <form asp-action="RunEntryPoint" asp-controller="Home" method="post" class="m-0">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="dllPath" value="@assembly.DllPath" />
+                            <input type="hidden" name="typeName" value="@assembly.TypeName" />
+                            <button type="submit" class="btn btn-sm btn-primary">Run EntryPoint()</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>

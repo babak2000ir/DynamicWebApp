@@ -1,0 +1,42 @@
+# Build artifacts
+[Bb]in/
+[Oo]bj/
+out/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE folders
+.vs/
+.vscode/
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]enchmarkDotNet.Artifacts/
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+
+# Publish artifacts
+publish/
+
+# Rider
+.idea/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Local secrets/config overrides
+secrets.json
+appsettings.Local.json
+appsettings.*.local.json
